@@ -74,8 +74,8 @@ Below is the important list or topic which help to to pass interview or certific
       > RESTORE TABLE table_name TO VERSION OF 20
 
 20. What happened while execute vacuum with retention period 0
-    > VACUUM table_name RETAIN 0 HOURS -  it will not delete the file as default retention period is 7
-    > So just change period `SET spark.databricks.delta.retentionDurationCheck.enabled = false;` Then you can run 0 retention period command
+    * VACUUM table_name RETAIN 0 HOURS -  it will not delete the file as default retention period is 7
+    * So just change period `SET spark.databricks.delta.retentionDurationCheck.enabled = false;` Then you can run 0 retention period command
 
  
  
