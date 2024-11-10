@@ -35,9 +35,9 @@ Below is the important list or topic which help to to pass interview or certific
          * Full audit trail changes
 
 10. How to describe table meta data?
-    ### DESCRIBE DETAIL TABLE_NAME - It shows important information about table like location, partition, created, number of files(numFiles) ect.
+    * **DESCRIBE DETAIL TABLE_NAME** - It shows important information about table like location, partition, created, number of files(numFiles) ect.
 
-11. Default **location **of the table is 'dbfs:/user/hive/warehouse/table_name'
+11. Default **location **of the table is `dbfs:/user/hive/warehouse/table_name`
 
 12. DESCRIBE HISTORY table_name - It shows all history command which executed on  tables
 
@@ -61,11 +61,21 @@ Below is the important list or topic which help to to pass interview or certific
     #### OPTIMIZE command
     * OPTIMIZE table_name **ZORDER BY** column_name
 
-17 VACUUM a Delta table <BR>
+17. VACUUM a Delta table
    Vacuum command is use for remove uncommitted files. Default retention period is 7. Its mean vacuum will not allow to delete the file before 7 days. 
-   #### Vacuum Command
-        * VACUUM table_name [retention period]
+     #### Vacuum Command
+       * VACUUM table_name [retention period]
    **Note** `if you run vacuum command then you lost operation history data also` so no time travel
+
+18. What is meaning of output -1 while delete the record from delta table
+    `Its shows all data has been removed `
+
+19. Restore deleted data
+      > RESTORE TABLE table_name TO VERSION OF 20
+
+20. What happened while execute vacuum with retention period 0
+    > VACUUM table_name RETAIN 0 HOURS -  it will not delete the file as default retention period is 7
+    > So just change period `SET spark.databricks.delta.retentionDurationCheck.enabled = false;` Then you can run 0 retention period command
 
  
  
