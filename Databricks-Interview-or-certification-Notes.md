@@ -28,7 +28,7 @@ Below is the important list or topic which help to to pass interview or certific
    * It is single truth for data-bricks
    * Each committed transaction recorded into JSON file. it store each operation search,alter,update condition filter and 2nd affected data files.
    * JSON log file store into the Delta log directory. Log file store in folder ### _delta_log under table location.
-   ### * Under line delta file format is Parquet and JSON
+     * Under line delta file format is Parquet and JSON
    ### * Advantage:
          * Bring ACID transaction to object level
          * Handle scalable meta data
@@ -37,7 +37,7 @@ Below is the important list or topic which help to to pass interview or certific
 10. How to describe table meta data?
     * **DESCRIBE DETAIL TABLE_NAME** - It shows important information about table like location, partition, created, number of files(numFiles) ect.
 
-11. Default **location **of the table is `dbfs:/user/hive/warehouse/table_name`
+11. Default **location **of the table is **`dbfs:/user/hive/warehouse/db_name`**
 
 12. DESCRIBE HISTORY table_name - It shows all history command which executed on  tables
 
@@ -77,6 +77,11 @@ Below is the important list or topic which help to to pass interview or certific
     * VACUUM table_name RETAIN 0 HOURS -  it will not delete the file as default retention period is 7
     * So just change period `SET spark.databricks.delta.retentionDurationCheck.enabled = false;` Then you can run 0 retention period command
 
- 
+21. Database: Databases is Databricks is Schema in Hive metastore. You can use any command to create database. **By default there is default database**
+      ### Command    
+          CREATE DATABASE db_name
+          CREATE SCHEMA db_name
+      
+      * When we create database/schema in databricks folder is create default storage with name db_name.db. ** extension is .db **
  
  
