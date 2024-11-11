@@ -82,6 +82,50 @@ Below is the important list or topic which help to to pass interview or certific
           CREATE DATABASE db_name
           CREATE SCHEMA db_name
       
-      * When we create database/schema in databricks folder is create default storage with name db_name.db. ** extension is .db **
+      * When we create database/schema in databricks folder is create default storage with name db_name.db. <B> extension is .db </B>
  
- 
+22. Location: While creating database out of the default location then we use location keyword.
+       #### Command
+            CREATE DATABASE db_name LOCATION 'dbfs:/storage_path/db_name.db
+
+23. There are two type of table in databricks
+    * Managed table: 
+      * created in the storage under the database directory, Which is the default case.
+      * When we dropped database then metadata and underlying data file also dropped
+
+    * External table
+      * created in the storage outside the database directory, we specify by the LOCATION keyword.
+      * While dropping table its delete only metadata not underline data file 
+
+24. DESCRIBE EXTENDED table_name - This command shows information like location, table type
+
+25. DESCRIBE DATABASE EXTENDED database_name
+
+26. CTAS: CREATE TABLE AS SELECT * FROM table_name. Do not support manual schema declaration. 
+    ####
+        CREATE TABLE new_table_name
+        COMMENT "Create by Chetan"
+        PARTITIONED BY (DOB,PLACE)
+        LOCATION '/user/folder_name'
+        AS SELECT col1,col2 FROM table_name
+
+#### 27. Constraints:
+        There are two type of constraints
+          * Not NUL
+          * CHECK constraints
+       
+        Example
+             ALTER TABLE table_name ADD CONSTRAINT validat_dob CHECK (date > '2024-01-01') 
+
+#### 28. CLONING
+         There are two type of cloning
+           * DEEP CLONE - Copied fully data and metadata into target table
+               * CREATE TABLE target_table_clone DEEP CLONE source_table_name
+             if you run above command again it will sync the incremental data again    
+
+           * SHALLOW CLONE - Quickly copied or execute this command as it will copied only delta transaction log
+               * CREATE TABLE target_table_clone SHALLOW CLONE source_table_name
+
+### Note - In either case, changes on clone table will not affect source table data
+
+
