@@ -143,13 +143,67 @@ Below is the important list or topic which help to to pass interview or certific
              3. SELECT * from global_temp.view_name
 
 #### Global temporary table not display while use SHOW TABLES command as it is tide Global temp database
-        To display Global tables you can use below command. It also shows temp table if it is not tight with any database
+        * To display Global tables you can use below command. It also shows temp table if it is not tight with any database
          
-        SHOW TABLES IN global_temp
+          SHOW TABLES IN global_temp
  
 #### 30. When spark session are created
         * Opening new Notebook
         * Restart Cluster
         * Install Python or other package which required to restart
         * Detaching and reattached your notebook to cluster   
+
+#### 31. Reading file from storage. Below command work for well structure file not work properly for .csv. for csv file its extract data as string.
+        * SELECT * FROM json.`/path/finle_name.json`
+        * SELECT * FROM json.`/path/finle_*.json`
+        * SELECT * FROM text.`/path/finle_*.json`
+
+        #### For extracting binary file or image data 
+        * SELECT * FROM binaryFile.'/path/finle_*.json'
+
+#### 32. Create table for external file source as CTAS command not allowing to define option  
+        CREATE TABLE table_naee (col_name data_type)
+        USING data_source
+        OPTIONS (key=value)
+        LOCATIN = path
+
+        ## Example
+           CREATE TABLE table_naee (col_name data_type)
+           USING CSV
+           OPTIONS (header = "true, delimiter=",")
+           LOCATIN = path
+    
+       ## Example create table using jdbc external database
+           CREATE TABLE table_naee (col_name data_type)
+           USING JDBC
+           OPTIONS (url ="jdbc://...",
+                    database = "database.table_name",
+                    user = "userName",
+                    password = "pws")
+
+#### 33. How to store external data into delta table
+         CREATE TEMP VIEW view_name(col1, col2...)
+         USING dataSource
+         OPTIONS (
+                   path = "path",
+                   header = "true"
+                   delimiter = ","
+                 ;)
+
+         then create table by CTAS. So that it load data into databricks.
+
+#### 34. input_file_name()
+         SELECT * ,input_file_name() from json.`${d.path}/abc.json`
+ 
+#### 35. Overwrite CTAS table or refresh CTAS table you need to run 
+         CREATE OR REPLACE TABLE table_name AS
+             SELECT* FROM parquet.`file_path` 
+
+         INSERT OVERWRITE table_name AS
+             SELECT* FROM parquet.`file_path` 
+         
+         
+          
+
+
 
