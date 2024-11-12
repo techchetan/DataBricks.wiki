@@ -128,4 +128,28 @@ Below is the important list or topic which help to to pass interview or certific
 
 ### Note - In either case, changes on clone table will not affect source table data
 
+#### 29. Type of Views
+
+         1. Simple/Store View
+            CREATE VIEW view_name AS query
+
+         2. Temporary View
+             This session depended view
+             CREATE TEMP VIEW view_name AS query
+
+         3. Global Temporary Views
+             1. Cluster Scoped view
+             2. CREATE GLOBAL TEMP VIEW view_name AS query 
+             3. SELECT * from global_temp.view_name
+
+#### Global temporary table not display while use SHOW TABLES command as it is tide Global temp database
+        To display Global tables you can use below command. It also shows temp table if it is not tight with any database
+         
+        SHOW TABLES IN global_temp
+ 
+#### 30. When spark session are created
+        * Opening new Notebook
+        * Restart Cluster
+        * Install Python or other package which required to restart
+        * Detaching and reattached your notebook to cluster   
 
