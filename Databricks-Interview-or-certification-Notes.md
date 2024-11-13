@@ -143,7 +143,8 @@ Below is the important list or topic which help to to pass interview or certific
              3. SELECT * from global_temp.view_name
 
 #### Global temporary table not display while use SHOW TABLES command as it is tide Global temp database
-        * To display Global tables you can use below command. It also shows temp table if it is not tight with any database
+        * To display Global tables you can use below command. 
+          * It also shows temp table if it is not tight with any database
          
           SHOW TABLES IN global_temp
  
@@ -202,7 +203,25 @@ Below is the important list or topic which help to to pass interview or certific
          INSERT OVERWRITE table_name AS
              SELECT* FROM parquet.`file_path` 
          
-         
+#### 36. How to display nested json string from table
+         SELECT TBL_COL_NAME:json_col1, TBL_COL_NAME:json_col2
+         FROM table_name
+
+         you can use from_json(column_name, schema_of_json('') as new_column. It create struct type field
+
+#### 37. explode function
+         Use for create separatee row for each element of array column of the table
+
+#### 38. collect_set
+         It use for collect unique value. Its work like group by command
+
+#### 39. there are many function like flatten, array_distinct, PIVOT, Filter, Transform
+
+#### 40. DESCRIBE FUNCTION EXTENDED  fun_name
+         It shows logic and other parameter value.
+
+
+
           
 
 
