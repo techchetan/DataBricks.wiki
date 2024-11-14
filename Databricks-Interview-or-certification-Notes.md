@@ -218,11 +218,52 @@ Below is the important list or topic which help to to pass interview or certific
 #### 39. there are many function like flatten, array_distinct, PIVOT, Filter, Transform
 
 #### 40. DESCRIBE FUNCTION EXTENDED  fun_name
-         It shows logic and other parameter value.
+         It shows logic and other parameter value of the function
+#### 41. CDC
+         CDC is change data capture. 
 
+#### 42. STREAM Data
+         Spark streaming is processing data continuously
+         
+         Input table read:
+             streamReadDf = spark.readStream.table("input_table_name")
 
-
+         Write stream
+             streamReadDF.writeStram
+                         .trigger(processingTime = "2 minutes")
+                         .outputMode("append)
+                         .option("checkpointLocation","/path")
+                         .table("Output_Table")
+         
+          * processing every 2 minutes 
           
+#### 43. ProcessingTime in streamReadDF.writeStram
 
+|Trigger|Config|Behavior|
+|-|-|-|
+|Unspecified||Default: processingTime="500ms"|
+|Fixed interval|.trigger(processingTime="5 minutes")|Processing data in micro batch at the user specific interval|
+|Triggered batch|.trigger(once=True)|Processing all available data in single batch and then stop|
+|Triggered micro-batches|.trigger(availableNow=True)|Processing all available data in multiple micro-batches then stop|
 
+#### 44. outputMode in streamReadDF.writeStram
+|Mode|Methid|Behavior|
+|-|-|-|
+|Append (Default)|.outputMode("append")|Only new row appended incrementally |
+|Complete|.outputMode("complete")|The target table overwritten with each batch |          
 
+#### 45. checkpoint in streamReadDF.writeStram
+         checkpoint is help to identify newly added data into input stream.
+         checkpoint can be shared separate stream 
+
+#### 46. guarantees in streamReadDF.writeStram
+         * Fault Tolerance
+         * Exactly once guarantee
+          
+         ### Unsupported feature
+             Sorting
+             Deduplication  
+
+#### 47. Advance method for streaming 
+         Windowing
+         Watermarking
