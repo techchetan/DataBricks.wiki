@@ -319,5 +319,10 @@ Below is the important list or topic which help to to pass interview or certific
        2. Silver - Filtered, cleaned data
        3. Gold - Aggregated data
 
+### How to stop stream active session
+    for a in spark.streams.active:
+        print("Stream: " , a.id)
+        a.stop()
+        a.awaitTermination() 
  
 
