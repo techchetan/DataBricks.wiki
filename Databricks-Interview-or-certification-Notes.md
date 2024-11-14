@@ -267,3 +267,57 @@ Below is the important list or topic which help to to pass interview or certific
 #### 47. Advance method for streaming 
          Windowing
          Watermarking
+
+#### 48. Incremental data loading for stream
+         There are two ways to load data
+         1. COPY INTO
+            It will load source data file from source which is not loaded previously
+            
+            COPY INTO my_table
+            FROM '/path/folder'
+            FILEFORMAT = JSON or parquet or CSV
+            FORMAT_OPTIONS ('delimiter' = '|',
+                            'header' = 'true')
+            COPY_OPTIONS('mergeSchema' = 'true')
+
+         2. Auto loader
+            its Structure streaming and can process billions of files
+            Support real time ingestion 
+            Store metadata of discover new file (using checkpoint)
+            Exact once guarantee about loading. Fault tolerance 
+
+            * Autoloader work using PySpark API
+            spark.readStream
+                          .format("cloudFiles")
+                          .option("cloudFiles.format",<source_format>)
+                          .option("cloudFiles.schemaLocation",<schema_directory>)
+                          .load('/path/folder/files')
+                    .writeStream
+                          .option("checkpointLocation",<checkpoint directory>)
+                          .option("mergeSchema","true")
+                          .table(<table_name>)
+
+
+                 spark.readStream
+                          .format("cloudFiles")
+                          .option("cloudFiles.format","parquet")
+                          .option("cloudFiles.schemaLocation","dbfs:/mnt/abc/school_checkpoint")
+                          .load('/path/folder/files)
+                    .writeStream
+                          .option("checkpointLocation","dbfs:/mnt/abc/school_checkpoint")
+                          .option("mergeSchema","true")
+                          .table("school")
+
+#### Please Note remove checkpoint location if you drop the table
+
+### 49. Multi-Hop Architecture
+        Medallion Architecture
+        Organized Data in Multi-layered approach
+
+       Its has 3 layers
+       1. Bronze - Raw data
+       2. Silver - Filtered, cleaned data
+       3. Gold - Aggregated data
+
+ 
+
