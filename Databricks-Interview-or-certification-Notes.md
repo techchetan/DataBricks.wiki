@@ -382,5 +382,45 @@ Below is the important list or topic which help to to pass interview or certific
         SEQUENCE BY sequence_field
         COLUMNS * 
 
-         
-         
+### 56. Data Object and Permissions
+
+        GRANT Privilege ON Object <object name> TO <user group> 
+
+|Object|Scope|         
+|-|-| 
+|CATALOG| control access to entire data catalog|
+|SCHEMA| control access to database|
+|TABLE| control access to managed or external table| 
+|VIEW| control access to SQL view |
+|FUNCTION| control access to function|
+|ANY FILE| control access to underline file system|       
+
+| Privilege |Ability|         
+|-|-|
+|SELECT||
+|MODIFY||
+|CREATE||
+|READ_METADATA||
+|USAGE||
+|ALL PRIVILEGES||
+
+#### Grant privilege - For grant you must be Databricks admin or Databricks Owner
+* Databricks Administrator - All object into the CATALOG and the underline file system
+* Catalog Owner - All object in the catalog
+* Database owner- all object in the Database
+* Table Owner - Only the table owner
+
+### 57. Unity Catalog
+        It is centralized governance solution for handling multiple workspace into cloude
+        Unity governance for all data and AI Assets
+        Unity Catalog  controls
+          * User/Group Management
+          * UC Metastore
+          * Access Control
+
+        SELECT * FROM catalog.schema.table
+
+### 58. Identity in UC
+        * User
+        * Service Principal
+        * Groups
