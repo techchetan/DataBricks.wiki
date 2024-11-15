@@ -319,10 +319,68 @@ Below is the important list or topic which help to to pass interview or certific
        2. Silver - Filtered, cleaned data
        3. Gold - Aggregated data
 
-### How to stop stream active session
+### 50. How to stop stream active session
     for a in spark.streams.active:
         print("Stream: " , a.id)
         a.stop()
         a.awaitTermination() 
  
+### 51. What is DLT table.
+        DLT is Delta live table. Its framework to build reliable and maintainable ETL pipeline.
+        Its always use LIVE keyword
+        
+        CREATE OR REFRESH STREAMING LIVE table_name_raw
+        COMMENT "write something"
+        AS SELECT * FROM cloud_files(<"path">,"parquet", 
+                                          map("schema","<column_name> <data type>"))
 
+        CREATE OR REFRESH STREAMING LIVE TABLE cleaned_table_silver (
+               CONSTRAINT valid_order_number EXPECT (order is not NULL) ON VIOLATION DROP ROW
+               )
+        COMMENT "CREATE SILVER TABLE"
+        AS
+           SELECT * 
+           FROM STREAM(LIVE.order_raw) o
+           LEFT JOIN LIVE.customer c
+              on (o.customer_id = c.customer_id)   
+     
+#### Constraint violation
+|ON VIOLATION|Behavior|
+|-|-|
+|DROP ROW| Discard record that violated constraint | 
+|FAIL UPDATE| pipeline failed if violation constraint|
+|OMITTED | Record violation constraint will be inserted and error reported to metrics|
+
+### 52. How to create DLT pipeline workflow
+        Go to WF -> Delta Live Table -> create pipeline
+        mention following parameter
+        * Pipeline Name
+        * Notebook library (where you have written code)  
+        * Configuration parameter
+        * storage location  
+        * Target Database name
+        * Pipeline Mode
+           * Triggered
+           * Continuous
+### 53. Delta pipeline run mode 
+        Development Mode - This mode re-use the cluster once it is created
+        Production - This mode create every time new cluster
+### 54. DLT events
+#####        Info, Warning, Error
+
+### 54. DLT pipeline store data into following directory
+        autoloader
+        checkpoint
+        system - this folder capture all events of the DLT
+        tables
+
+### 55. How CDC changes apply on DLT
+        APPLY CHANGES INTO LIVE.target_table
+        FROM STREAM(LIVE.cdc_feed_table)
+        KEYS(<FIELD NAME>)
+        APPLY AS DELETE WHEN operation_field ="DELETE"
+        SEQUENCE BY sequence_field
+        COLUMNS * 
+
+         
+         
