@@ -2,8 +2,15 @@ Welcome to the DataBricks.
 Below is the important list or topic which help to to pass interview or certificates.
 
 1. There are two type of Databricks resource deployment.
-   * **Control Plane:** Control plan reside into your databricks. Whenever we create databricks workspace it is deployed in control plan with services like Notebook, UI, cluster manager
-   * **Data Plane:** Storage plan are deployed in your own subscription. it is used DBFS also if you create cluster this also deployed into data plane 
+   * **Control Plane:** Control plan reside into your databricks subscription. Whenever we create databricks workspace it is deployed in control plan with services like Notebook, UI, cluster manager. It is in **Databricks subscription.**
+   * **Data Plane:** Storage plan are deployed in your own subscription. it is used DBFS also if you create cluster this also deployed into data plane. 
+**Customer Subscription**
+
+1.1. Which resource created while create Databricks
+     1. Workspace
+     2. storage
+     3. Network security group
+     4. Virtual net
 
 2. Databricks support Spark, Python, SQL, R and Java
 
@@ -424,3 +431,22 @@ Below is the important list or topic which help to to pass interview or certific
         * User
         * Service Principal
         * Groups
+
+### 59. What is RDD
+        RDD : Resilient Distributed Dataset - It is spark abstraction api. RDD is collection of ITEM which distributed on multiple compute node in the cluster which process parallel.
+
+### 60. Apache Spark architecture: There are 3 part
+        1. Spark core : which include Python, Java, R, Scala
+        2. Spark SQL Engine
+           1. Catalyst optimizer : It converts computation query in highly optimize plan
+           2. Tungsten : Its responsible for memory management and CPU optimization
+        3. Spark SQL : Spark Streaming, Spark ML, Spark Graph and Datafream
+
+### 61. Pricing tyer
+        1. Standard
+        2. Premium : Costly but Standard and Unity CatLog and other feature 
+        3. Trial 14 days
+
+### 64. Cluster Type
+        1. All purpose Cluster
+        2. Job Cluster  
