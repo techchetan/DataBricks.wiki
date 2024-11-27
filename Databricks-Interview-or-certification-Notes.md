@@ -475,6 +475,23 @@ Below is the important list or topic which help to to pass interview or certific
 
 **DBU cost + Driver Node cost + Worker Node cost**
 
+### 68. What is Magic command?
+        Magic command is used for overwrite default language, Also use for documentation. You can use %sql, %python, %md
+       ----------------------------
+       %fs ls - use list of file
+       ----------------------------
+       %sh
+       ps <it shows all running process> 
 
-
-
+### 69. What are Databricks utility
+        Databricks utility help to execute different type of task in single notebook. Some of them are
+        1. File System Utility
+             dbutils.fs.ls('/')   - all files from root folder
+        2. Secrets Utility
+        3. Widget Utility
+        4. Notebook workflow
+  
+### 70. How to show help
+        dbutils.help()
+        dbutils.fs.help() 
+        dbutils.fs.help('ls') 
