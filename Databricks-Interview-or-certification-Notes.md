@@ -467,4 +467,14 @@ Below is the important list or topic which help to to pass interview or certific
         3. Storage Optimize
         4. General purpose Optimize
         5. GPU Accelerated : use for deep learning model and data process
+### 67. Calculate price
+        Use url: https://azure.microsoft.com/en-gb/pricing/details/databricks/
+        1. No of DBU * Price based on workload = DBU cost
+        2. Drive count * Price of VM = Driver Node cost
+        3. Worker count * Price of VM = Worker Node cost
+
+**DBU cost + Driver Node cost + Worker Node cost**
+
+
+
 
