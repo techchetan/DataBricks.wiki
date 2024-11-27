@@ -450,3 +450,21 @@ Below is the important list or topic which help to to pass interview or certific
 ### 64. Cluster Type
         1. All purpose Cluster
         2. Job Cluster  
+### 65. Type of Access MODE for cluster
+        1. Single User: Only one user access Support 4 language Python, Scala, SQL, , R
+        2. Shared : Multiple user access available in Premium. Its provide Process isolation so one user can not see others data. Its support **2 language Python and SQL**
+        3. No Isolation Shared : available in Premium and Standard. support 4 Language Python, Scala, SQL, , R
+
+### 66. Type of Databricks Runtime
+        1. Databricks Runtime
+        2. Databricks Runtime ML
+        3. Photon Runtime
+        4. Databricks Runtime Light
+### 65. Auto termination default value is 120 Minute. Accepted value is 10 to 10000 Minuts
+### 66. Cluster Type
+        1. Memory Optimize
+        2. Compute Optimize
+        3. Storage Optimize
+        4. General purpose Optimize
+        5. GPU Accelerated : use for deep learning model and data process
+
