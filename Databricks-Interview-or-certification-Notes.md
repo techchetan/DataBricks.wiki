@@ -518,7 +518,7 @@ Below is the important list or topic which help to to pass interview or certific
                - spark.conf.set("fs.azure.sas.token.provider.type.<storage_account>.dfs.core.window.net","org.apache.hadoop.fs.azurebfs.sas.FixedSASTokenProvider")
                - spark.conf.set("fs.azure.sas.fixed.token.<storage_account>.dfs.core.window.net",<token>)
 
-           - Service Principal athuntication
+           - Service Principal authentication
 
               You need following 
                 1. Register Azure AD application / Service Principal - Each register has unique id which call client or application id. for that go to Azure Active Directory -> App registration -> new registration
@@ -529,4 +529,12 @@ Below is the important list or topic which help to to pass interview or certific
                For Connect to Azure Data Lake Storage Gen2 and Blob Storage
                https://learn.microsoft.com/en-us/azure/databricks/connect/storage/azure-storage#--access-azure-data-lake-storage-gen2-or-blob-storage-using-oauth-20-with-an-azure-service-principal
 
-
+### 72. How to connect Azure Key vault to Databricks
+        1. Azure Key Vault - To create secret 
+        2. Databricks Secret Scop - Create databricks secret scop 
+              url: Databricks Home page #secrets/createScope
+              You need to provide key vault DNS(Vault url) and resource ID 
+        3. Access keys in Databricks 
+### 73. secret scope list
+        dbutils.secrets.listScopes() 
+        dbutils.secrets.list(scope = 'scope name') 
