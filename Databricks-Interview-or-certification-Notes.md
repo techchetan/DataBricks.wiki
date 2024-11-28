@@ -495,3 +495,38 @@ Below is the important list or topic which help to to pass interview or certific
         dbutils.help()
         dbutils.fs.help() 
         dbutils.fs.help('ls') 
+
+### 71. How to connect ADLS Gen storage to ADB Notebook
+        - ADLS need three thing to connect Databricks
+            - Storage Access key
+            - Shared Access signature (SAS token)
+            - Service principal
+
+        - There are 2 type of authentication for Data lake
+            - Cluster Scope
+            - Session Scope
+
+        - There are other authentication apart from above which call user level authentication
+            - AAD authentication (Azure Active Directory) This is deprecated from Databricks runtime 15.0 and recommended Unity Catalog
+  
+            - Access key setup
+               - spark.conf.set("fs.azure.account.key.<Storage_account>.dfs.core.window.net","<Access key>")
+               - access the url . abfs[s]://container/@storage_account_name.dfs.core.window.net/folder_path/file_name
+      
+            - SAS token - You can create SAS token by going on container and click on 3 dot and generate SAS token. And its assign to specific key
+               - spark.conf.set("fs.azure.account.key.<Storage_account>.dfs.core.window.net","SAS")
+               - spark.conf.set("fs.azure.sas.token.provider.type.<storage_account>.dfs.core.window.net","org.apache.hadoop.fs.azurebfs.sas.FixedSASTokenProvider")
+               - spark.conf.set("fs.azure.sas.fixed.token.<storage_account>.dfs.core.window.net",<token>)
+
+           - Service Principal athuntication
+
+              You need following 
+                1. Register Azure AD application / Service Principal - Each register has unique id which call client or application id. for that go to Azure Active Directory -> App registration -> new registration
+                2. Generate secrets/ password for application - go to certificate and secrets
+                3. set spark config with App/client id, Directory /Tenant ID & secrets
+                4. Assign Role Storage Blob Data Contributor to Data Lake
+  
+               For Connect to Azure Data Lake Storage Gen2 and Blob Storage
+               https://learn.microsoft.com/en-us/azure/databricks/connect/storage/azure-storage#--access-azure-data-lake-storage-gen2-or-blob-storage-using-oauth-20-with-an-azure-service-principal
+
+
