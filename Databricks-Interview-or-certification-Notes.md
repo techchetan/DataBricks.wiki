@@ -538,3 +538,17 @@ Below is the important list or topic which help to to pass interview or certific
 ### 73. secret scope list
         dbutils.secrets.listScopes() 
         dbutils.secrets.list(scope = 'scope name') 
+
+### 74. create temp view for stream
+        spark.readStream
+             .table("bronze")
+             .createOrReplaceTempView("bronze_tmp")
+
+### 75 Write Stream
+       query = spark.table("order_silver_tmp")
+                    .writeStream
+                    .option("checkpointLocation","dbfs:/mnt/")
+                    .trigger(availableNow = true)
+                    .table("order_silver")
+  
+       query.awaitTermination()
