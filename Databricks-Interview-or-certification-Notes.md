@@ -544,7 +544,7 @@ Below is the important list or topic which help to to pass interview or certific
              .table("bronze")
              .createOrReplaceTempView("bronze_tmp")
 
-### 75 Write Stream
+### 75. Write Stream
        query = spark.table("order_silver_tmp")
                     .writeStream
                     .option("checkpointLocation","dbfs:/mnt/")
@@ -552,3 +552,23 @@ Below is the important list or topic which help to to pass interview or certific
                     .table("order_silver")
   
        query.awaitTermination()
+
+### 76. Read data from table using spark
+        (spark.read
+                   .table("table_name")
+                   .filter("field_name='condition'")
+                   .count(*)
+          ) 
+
+### 77. drop duplicate data from frame
+        json_schema = "order_id STRING, order_timestamp Timestamp, books ARRAY<STRUCT<book_id STRING,quantity BIGINT>>"
+
+        total = (spark.read
+                   .table("table_name")
+                   .filter("field_name='condition'")
+                   .select(F.from_json(F.col("value").cast("string"),json_schema).alias("v"))
+                   .select("v.*")
+                   .dropDuplicates(["order_id","order_timestamp"])
+                   .count(*)
+          )
+        print(total) 
