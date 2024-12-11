@@ -572,3 +572,7 @@ Below is the important list or topic which help to to pass interview or certific
                    .count(*)
           )
         print(total) 
+
+### 78. How to execute micro batch sql query
+        microbatchDF.createOrReplaceTempView("table or view name")
+        microbatchDF.sparkSession.sql(sql_query)
