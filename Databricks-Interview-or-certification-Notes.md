@@ -576,3 +576,25 @@ Below is the important list or topic which help to to pass interview or certific
 ### 78. How to execute micro batch sql query
         microbatchDF.createOrReplaceTempView("table or view name")
         microbatchDF.sparkSession.sql(sql_query)
+
+### 79. What is CDF
+        CDF is change Data feed. Automatically generates CDC for Delta Tables
+        ### Show Query changes
+            Select * from table_changes('table_name',start_version,[End_version])   
+      
+        ### Enabling CDF
+            ALTER TABLE MYtable SET TBLPROPERTIES (delta.enableChangeDeltaFeed = true)
+            ### For all new tables you can set at notebook level or cluster
+                spark.databricks.delta.properties.defaults.enableChangeDeltaFeed = true 
+            if u run VACUUM on table it will delete CDF data also 
+          
+       > Three column include in table 
+         1. _change_type
+         2. _commit_version
+         3. _commit_timestamp 
+
+### 80. Static join.
+        * It will create only result table.
+        * It consider stream data with static data which is available in static table
+
+        
