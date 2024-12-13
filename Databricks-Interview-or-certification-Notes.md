@@ -597,4 +597,10 @@ Below is the important list or topic which help to to pass interview or certific
         * It will create only result table.
         * It consider stream data with static data which is available in static table
 
+### 81. Permission on Workflow/ JOB
+          * Is Owner
+          * Can Manage run
+          * Can View
+          * Can Manage
+
         
