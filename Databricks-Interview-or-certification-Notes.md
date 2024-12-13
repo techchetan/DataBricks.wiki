@@ -603,4 +603,17 @@ Below is the important list or topic which help to to pass interview or certific
           * Can View
           * Can Manage
 
+### 82. Dynamic View COLUMN LEVEL
+        CREATE OR REPLACE VIEW myView
+               SELECT customer_id
+                      CASE WHEN is_member('admin_demo') THEN email
+                           ELSE 'REDACTED'
+                           EDN as email
+               FROM tableName         
+### 83. Dynamic ROW LEVEL
+        SELECT * FROM myTable
+        WHERE CASE WHEN is_member('admin_demo') THEN TRUE
+              ELSE country  = "France" 
+              END
         
+        It shows only France data in case user is not part of the group  
