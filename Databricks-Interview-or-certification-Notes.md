@@ -616,4 +616,9 @@ Below is the important list or topic which help to to pass interview or certific
               ELSE country  = "France" 
               END
         
-        It shows only France data in case user is not part of the group  
+        It shows only France data in case user is not part of the group.
+
+### 84. Permission type for cluster
+        Can manage : manage permission 
+        Can Restart:
+        Can attach to :    
