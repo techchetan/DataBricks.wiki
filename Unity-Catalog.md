@@ -29,7 +29,17 @@
 
 ### 4- Configured the UCX
        > databricks labs install UCX
- 
+
+### 5- Command
+       > SHOW CATALOGS
+       > DESCRIBE CATALOG catalog_name
+       > GRANT USE CATALOG ON CATALOG <catalog name> TO `account_user` 
+       > SHOW GRANTS ON CATALOG <catalog name>
+       > REVOKE USE CATALOG ON CATALOG <catalog name> FROM `account_user` 
+       Changing ownership
+       > ALTER CATALOG <catalog name> SET OWNER TO `principal`
+      > DROP CATALOG <catalog name>  cascade
+
 
 
 
