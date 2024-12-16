@@ -5,3 +5,32 @@
     AWS - S3 bucket, IAM role and policy
     Azure -  Block storage Gen2, IAM role and policy, service principal
     GCP - Bucket and Service account
+
+### 3- Migration of unit  Catalog
+     * Migration is 2 type, In place and Parallel
+     * You need Databricks all purpose single user cluster with runtime equivalent DBR 15.1 or greater  
+     * Web terminal app with CLI access
+     * Databricks CLI version installed (0.219.0)
+     * API credential access to upgrade target workspace
+     
+     ### Launch the ADB CLI in your Web terminal  
+         * Go to compute then navigate to APPs then click on Web Terminal
+
+     ### Configure Databricks Authentication
+         You can skip in case your cluster is running runtime 15.1 and targeting the same workspace where cluster is running
+         * Run command: databricks configure
+           When prompted just provide target workspace url (host name  only)
+   
+     ### Preparing compute environment
+         > apt-get update
+         > apt install -y python3.10-venv
+         > unset DATABRICKS_RUNTIME_VERSION
+
+### 4- Configured the UCX
+       > databricks labs install UCX
+ 
+
+
+
+
+
