@@ -17,8 +17,9 @@
          * Go to compute then navigate to APPs then click on Web Terminal
 
      ### Configure Databricks Authentication
-         You can skip in case your cluster is running runtime 15.1 and targeting the same workspace where cluster is running
-         * Run command: databricks configure
+         1. You can skip in case your cluster is running runtime 15.1 
+         2. targeting the same workspace where cluster is running
+         3. Run command: databricks configure
            When prompted just provide target workspace url (host name  only)
    
      ### Preparing compute environment
