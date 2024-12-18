@@ -52,6 +52,15 @@
        > CREATE SCHEMA IF NOT EXISTS uccatalog.db_name
        > sycn schema uccatalog.db_name from hive_metastore.external_schema DRY RUN
 
+### 8. How to migrate managed table into UC
+       > set spark.databricks.sync.command.enableManagedTable = true
+       > sycn schema uccatalog.db_name from hive_metastore.external_schema DRY RUN
+       > create table uccatalog.db_name.table_name CLONE hive_metastore.schema.table_name 
+
+Please Note CLONE work for delta table only
+ 
+ 
+
 
 
 
