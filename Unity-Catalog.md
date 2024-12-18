@@ -58,8 +58,16 @@
        > create table uccatalog.db_name.table_name CLONE hive_metastore.schema.table_name 
 
 Please Note CLONE work for delta table only
- 
- 
+
+### 9. DLT pipeline upgrade for UC
+       Pipeline must be re-created 
+       Can not publish to Hive metastore
+       Jars are not supported
+       External location are not supported
+       Single-node cluster is not supported in DLT in UC
+       Table can be only queried from sql where house or shared cluster
+       
+       
 
 
 
