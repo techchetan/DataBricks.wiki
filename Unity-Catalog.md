@@ -39,6 +39,18 @@
        Changing ownership
        > ALTER CATALOG <catalog name> SET OWNER TO `principal`
       > DROP CATALOG <catalog name>  cascade
+### 6- Table upgrade option in unit Catalog
+       * External cloud storage
+           1. It use sync command. Its not copy the data it copy just metadata from source to UC
+           2. You need to register external storage with UC using below method
+              > storage credential
+              > external location
+       * DBMS mount
+       * DBFS root : UC is not allowing to reside table data through DBFS root
+
+### 7. Sync
+       > CREATE SCHEMA IF NOT EXISTS uccatalog.db_name
+       > sycn schema uccatalog.db_name from hive_metastore.external_schema DRY RUN
 
 
 
