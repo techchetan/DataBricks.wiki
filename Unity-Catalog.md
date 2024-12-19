@@ -66,6 +66,46 @@ Please Note CLONE work for delta table only
        External location are not supported
        Single-node cluster is not supported in DLT in UC
        Table can be only queried from sql where house or shared cluster
+
+### 10. Where can u find open project risk
+        The issue Risk Changes tab of the migration plan and status tracker
+
+### 11. Minimum and maximum number of metastore in UC
+        The minimum and maximum number of metastore are both one for each cloud region used 
+        other wise u need to take approval from UC product team
+
+### 12. Which Unity Catalog user role can assign metastores to workspaces?   
+        Account Admin
+
+### 13. How do you generate UCX assessment data for UCX upgrade planning?
+        Trigger the assessment job installed as part of UCX and then review the dashboard created to see 
+        Tables and Views and their recommended upgrade method.
+
+### 14. Users are upgraded on activation of Unity Catalog, but implementers will have to upgrade groups and SSO connectivity manually.
+
+### 15. Customer who needs their data available across multiple cloud regions. How can this be accomplished with Unity Catalog?
+        Use Databricks-managed Delta Sharing and register tables from remote metastore in the local metastore where they will appear as read-only.
+
+### 16. Hot to update UC for idp managed user in databricks customer
+        1. Create the new SCIM connection at the account level. 
+        2. Disable Workspace SCIM connectivity 
+        3. Create needed groups at the Account Level. 
+        4. Run UCX workflow to upgrade groups. 
+### 17. What cluster you will use for ML
+        Single user, interactive cluster.
+### 18. UC can run only on following condition
+        * Single-user or shared access mode.
+        * DBR version greater than or equal to 10.x
+### 19. How do you set a default catalog for all queries executing in a given workspace?
+        Workspac setting
+### 20. Where is the best place to store your checkpoints when upgrading streaming workflows to Unity Catalog?
+        A Volume
+### 21. What is the major obstacle for upgrading a customer's existing DLT pipelines that requires them to be rebuilt during the upgrade?
+        The pipeline's storage setting cannot be changed after the DLT pipeline is created.
+
+
+
+### 14
        
        
 
