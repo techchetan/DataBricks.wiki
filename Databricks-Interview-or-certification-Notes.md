@@ -651,3 +651,9 @@ Total number of records
 3. Null value counts for in each column of the first 32 columns of the table
 
 These statistics are leveraged for data skipping based on query filters.
+
+### 90. Owner Ship
+Groups can not be owners of Databricks jobs. The owner must be an individual user.
+
+### 91. Lifecycle events
+Lifecycle events of the cluster are not part of Ganglia UI.
