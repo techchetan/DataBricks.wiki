@@ -631,3 +631,23 @@ pyspark.sql.DataFrame.withWatermark function allows you to only track state info
 
 ### 86. Auto Compaction
 Auto Compaction occurs after a write to a table has succeeded to check if files can further be compacted; if yes, it runs an OPTIMIZE job without Z-Ordering toward a file size of 128 MB. 
+
+### 87. Auto loader
+Auto loader monitors a source location, in which files accumulate, to identify and ingest only new arriving files with each command run. While the files that have already been ingested in previous runs are skipped.
+
+### 88.
+Non-time-based **window operations** are not supported on streaming DataFrames. 
+They need to be implemented inside a **foreachBatch **logic instead.
+
+### 89. Statistics capture
+Delta Lake automatically captures statistics in the transaction log for each added data file of the table. 
+
+Total number of records
+
+1. Minimum value in each column of the first 32 columns of the table1. 
+
+2. Maximum value in each column of the first 32 columns of the table
+
+3. Null value counts for in each column of the first 32 columns of the table
+
+These statistics are leveraged for data skipping based on query filters.
