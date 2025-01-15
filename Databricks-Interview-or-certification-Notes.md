@@ -622,3 +622,12 @@ Below is the important list or topic which help to to pass interview or certific
         Can manage : manage permission 
         Can Restart:
         Can attach to :    
+
+### 85. .withWatermark : 
+pyspark.sql.DataFrame.withWatermark function allows you to only track state information for a 
+         window of time in which we expect records could be delayed.
+
+        >> .withWatermark("order_timestamp", "30 minutes")
+
+### 86. Auto Compaction
+Auto Compaction occurs after a write to a table has succeeded to check if files can further be compacted; if yes, it runs an OPTIMIZE job without Z-Ordering toward a file size of 128 MB. 
